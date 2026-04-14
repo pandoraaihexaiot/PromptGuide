@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍞 Prompt Mastery for Food Manufacturing</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Space+Mono:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fff8e7;
+    --sun: #ffd23f;
+    --tomato: #ee4266;
+    --mint: #06d6a0;
+    --sky: #4ecdc4;
+    --grape: #7b2cbf;
+    --ink: #1a1423;
+    --paper: #fffaf0;
+    --shadow: 6px 6px 0 var(--ink);
+    --shadow-sm: 3px 3px 0 var(--ink);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Fraunces', Georgia, serif;
+    background: var(--cream);
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(255, 210, 63, 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(238, 66, 102, 0.12) 0%, transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(6, 214, 160, 0.12) 0%, transparent 40%);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.6;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .container { max-width: 1100px; margin: 0 auto; position: relative; z-index: 2; }
+  .lang-toggle {
+    position: fixed; top: 20px; right: 20px; z-index: 100;
+    display: flex; background: var(--paper); border: 3px solid var(--ink);
+    border-radius: 30px; padding: 4px; box-shadow: var(--shadow-sm);
+  }
+  .lang-btn {
+    background: transparent; border: none; padding: 8px 16px;
+    font-family: 'Space Mono', monospace; font-size: 0.8rem; font-weight: 700;
+    cursor: pointer; border-radius: 20px; color: var(--ink); transition: all 0.2s;
+  }
+  .lang-btn.active { background: var(--ink); color: var(--sun); }
+  header { text-align: center; padding: 40px 20px 30px; position: relative; }
+  .badge {
+    display: inline-block; background: var(--ink); color: var(--sun);
+    padding: 8px 20px; font-family: 'Space Mono', monospace; font-size: 0.75rem;
+    text-transform: uppercase; letter-spacing: 0.15em; border-radius: 30px;
+    margin-bottom: 20px; transform: rotate(-2deg); box-shadow: var(--shadow-sm);
+  }
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900;
+    line-height: 1; letter-spacing: -0.03em; margin-bottom: 15px;
+  }
+  h1 .accent {
+    display: inline-block; background: var(--sun); padding: 0 12px;
+    transform: rotate(-1deg); box-shadow: var(--shadow-sm); font-style: italic;
+  }
+  h1 .strike { color: var(--tomato); font-style: italic; }
+  .subtitle { font-family: 'Caveat', cursive; font-size: 1.6rem; color: var(--grape); margin-top: 10px; }
+  .floating-icons { font-size: 2rem; margin: 20px 0; letter-spacing: 0.5em; }
+  .floating-icons span { display: inline-block; animation: bob 3s ease-in-out infinite; }
+  .floating-icons span:nth-child(2) { animation-delay: 0.5s; }
+  .floating-icons span:nth-child(3) { animation-delay: 1s; }
+  .floating-icons span:nth-child(4) { animation-delay: 1.5s; }
+  .floating-icons span:nth-child(5) { animation-delay: 2s; }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+  .tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 30px 0 20px; padding: 0 10px; }
+  .tab-btn {
+    background: var(--paper); border: 3px solid var(--ink); padding: 12px 22px;
+    font-family: 'Space Mono', monospace; font-size: 0.85rem; font-weight: 700;
+    text-transform: uppercase; cursor: pointer; border-radius: 12px;
+    box-shadow: var(--shadow-sm); transition: all 0.15s ease; color: var(--ink);
+  }
+  .tab-btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+  .tab-btn.active { background: var(--ink); color: var(--sun); transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .panel {
+    display: none; background: var(--paper); border: 4px solid var(--ink);
+    border-radius: 20px; padding: 35px; box-shadow: var(--shadow);
+    margin-bottom: 30px; animation: pop 0.4s ease;
+  }
+  .panel.active { display: block; }
+  @keyframes pop { 0% { opacity: 0; transform: translateY(15px) scale(0.98); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+  h2 { font-size: 2.2rem; font-weight: 900; margin-bottom: 8px; letter-spacing: -0.02em; }
+  .panel-subtitle { font-family: 'Caveat', cursive; font-size: 1.3rem; color: var(--tomato); margin-bottom: 25px; }
+  h3 { font-size: 1.4rem; font-weight: 700; margin: 25px 0 12px; display: flex; align-items: center; gap: 10px; }
+  p { margin-bottom: 12px; }
+  .recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin: 20px 0; }
+  .ingredient {
+    background: var(--cream); border: 3px solid var(--ink); border-radius: 14px;
+    padding: 20px; box-shadow: var(--shadow-sm); position: relative; transition: transform 0.2s;
+  }
+  .ingredient:hover { transform: rotate(-1deg) scale(1.02); }
+  .ingredient:nth-child(1) { background: #ffe5ec; }
+  .ingredient:nth-child(2) { background: #fff4d6; }
+  .ingredient:nth-child(3) { background: #d4f4dd; }
+  .ingredient:nth-child(4) { background: #d6ecff; }
+  .ingredient .num {
+    position: absolute; top: -15px; left: -15px; background: var(--ink); color: var(--sun);
+    width: 35px; height: 35px; border-radius: 50%; display: flex;
+    align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-weight: 700;
+  }
+  .ingredient h4 { font-size: 1.1rem; margin-bottom: 6px; }
+  .ingredient p { font-size: 0.9rem; margin: 0; }
+  .template { background: var(--cream); border: 3px solid var(--ink); border-radius: 14px; padding: 22px; margin-bottom: 18px; box-shadow: var(--shadow-sm); position: relative; }
+  .template-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; margin-bottom: 12px; flex-wrap: wrap; }
+  .template h4 { font-size: 1.2rem; font-weight: 700; flex: 1; }
+  .copy-btn { background: var(--mint); border: 2.5px solid var(--ink); padding: 7px 14px; font-family: 'Space Mono', monospace; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; cursor: pointer; border-radius: 8px; box-shadow: 2px 2px 0 var(--ink); transition: all 0.15s; white-space: nowrap; }
+  .copy-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+  .copy-btn.copied { background: var(--sun); }
+  .template-text { background: var(--paper); border: 2px dashed var(--ink); border-radius: 8px; padding: 14px; font-family: 'Space Mono', monospace; font-size: 0.85rem; line-height: 1.6; color: var(--ink); }
+  .template-note { font-family: 'Caveat', cursive; font-size: 1.15rem; color: var(--grape); margin-top: 4px; margin-bottom: 18px; }
+  .chunk-list { list-style: none; counter-reset: chunk; margin: 20px 0; }
+  .chunk-list li { counter-increment: chunk; background: var(--cream); border: 3px solid var(--ink); border-radius: 12px; padding: 16px 16px 16px 60px; margin-bottom: 12px; position: relative; box-shadow: var(--shadow-sm); }
+  .chunk-list li::before { content: counter(chunk); position: absolute; left: 12px; top: 12px; background: var(--tomato); color: var(--paper); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-weight: 700; border: 2px solid var(--ink); }
+  .fix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }
+  .fix-card { background: var(--cream); border: 3px solid var(--ink); border-radius: 14px; padding: 20px; box-shadow: var(--shadow-sm); }
+  .fix-card .emoji { font-size: 2rem; display: block; margin-bottom: 8px; }
+  .fix-card h4 { font-size: 1.1rem; margin-bottom: 8px; }
+  .fix-card .label { font-family: 'Space Mono', monospace; font-size: 0.7rem; text-transform: uppercase; color: var(--grape); font-weight: 700; }
+  .fix-card p { font-size: 0.9rem; margin: 4px 0 8px; }
+  .quiz { background: linear-gradient(135deg, #fff4d6 0%, #ffe5ec 100%); border: 4px solid var(--ink); border-radius: 18px; padding: 30px; box-shadow: var(--shadow); }
+  .quiz-question { font-size: 1.2rem; font-weight: 700; margin-bottom: 18px; line-height: 1.4; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .quiz-option { background: var(--paper); border: 3px solid var(--ink); padding: 14px 18px; text-align: left; cursor: pointer; border-radius: 10px; font-family: 'Fraunces', serif; font-size: 0.95rem; box-shadow: var(--shadow-sm); transition: all 0.15s; color: var(--ink); }
+  .quiz-option:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+  .quiz-option.correct { background: var(--mint); color: var(--ink); }
+  .quiz-option.wrong { background: var(--tomato); color: var(--paper); }
+  .quiz-option:disabled { cursor: default; }
+  .quiz-feedback { background: var(--paper); border: 2px dashed var(--ink); border-radius: 10px; padding: 14px; margin-top: 15px; font-style: italic; display: none; }
+  .quiz-feedback.show { display: block; }
+  .quiz-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; flex-wrap: wrap; gap: 10px; }
+  .quiz-progress { font-family: 'Space Mono', monospace; font-size: 0.9rem; font-weight: 700; }
+  .next-btn { background: var(--grape); color: var(--paper); border: 3px solid var(--ink); padding: 10px 20px; font-family: 'Space Mono', monospace; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; cursor: pointer; border-radius: 10px; box-shadow: var(--shadow-sm); transition: all 0.15s; }
+  .next-btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+  .quiz-result { text-align: center; padding: 30px 20px; }
+  .quiz-result .score { font-size: 4rem; font-weight: 900; color: var(--tomato); line-height: 1; }
+  .quiz-result .score-label { font-family: 'Caveat', cursive; font-size: 1.5rem; color: var(--grape); margin: 10px 0 20px; }
+  .callout { background: var(--ink); color: var(--sun); border-radius: 14px; padding: 22px; margin: 20px 0; border: 3px solid var(--ink); position: relative; box-shadow: var(--shadow); }
+  .callout::before { content: '💡'; position: absolute; top: -18px; left: 20px; background: var(--sun); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid var(--ink); font-size: 1.1rem; }
+  .callout p { color: var(--paper); margin: 0; }
+  .callout strong { color: var(--sun); }
+  .callout.token { background: var(--grape); }
+  .callout.token::before { content: '💸'; background: var(--mint); }
+  .callout.warning { background: var(--tomato); }
+  .callout.warning::before { content: '⚠️'; background: var(--sun); }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .compare-card { border: 3px solid var(--ink); border-radius: 12px; padding: 18px; box-shadow: var(--shadow-sm); }
+  .compare-card.bad { background: #ffe5ec; }
+  .compare-card.good { background: #d4f4dd; }
+  .compare-card .tag { display: inline-block; font-family: 'Space Mono', monospace; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; margin-bottom: 10px; border: 2px solid var(--ink); }
+  .compare-card.bad .tag { background: var(--tomato); color: var(--paper); }
+  .compare-card.good .tag { background: var(--mint); color: var(--ink); }
+  .compare-card p { font-size: 0.9rem; font-style: italic; }
+  footer { text-align: center; padding: 30px 20px; font-family: 'Caveat', cursive; font-size: 1.4rem; color: var(--grape); }
+  .powered {
+    margin-top: 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+    opacity: 0.7;
+  }
+  .powered a {
+    color: var(--tomato);
+    text-decoration: none;
+    font-weight: 700;
+    border-bottom: 2px solid var(--tomato);
+    padding-bottom: 1px;
+    transition: all 0.2s;
+  }
+  .powered a:hover { color: var(--grape); border-bottom-color: var(--grape); }
+  @media (max-width: 700px) {
+    .compare { grid-template-columns: 1fr; }
+    .panel { padding: 22px; }
+    h1 { font-size: 2.2rem; }
+    .tabs { gap: 6px; }
+    .tab-btn { padding: 10px 14px; font-size: 0.7rem; }
+    .lang-toggle { top: 10px; right: 10px; }
+    .lang-btn { padding: 6px 12px; font-size: 0.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="lang-toggle">
+  <button class="lang-btn active" data-lang="en">EN</button>
+  <button class="lang-btn" data-lang="bm">BM</button>
+</div>
+
+<div class="container">
+  <header>
+    <div class="badge" id="badge"></div>
+    <h1 id="title"></h1>
+    <p class="subtitle" id="subtitle"></p>
+    <div class="floating-icons">
+      <span>🍞</span><span>🥫</span><span>🧀</span><span>🥖</span><span>🧊</span>
+    </div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <div id="panels"></div>
+  <footer id="footer"></footer>
+  <div class="powered">Powered by <a href="https://hexaiot.com.my" target="_blank" rel="noopener">hexaiot.com.my</a></div>
+</div>
+
+<script>
+const I18N = {
+  en: {
+    badge: "★ A Field Guide for Food Manufacturing ★",
+    title: 'Prompt <span class="accent">Mastery</span><br>for the <span class="strike">Factory Floor</span>',
+    subtitle: "~ stop wrestling with AI, start cooking with it ~",
+    tabs: ["① Basics", "② Chunking", "③ Templates", "④ Fix-It", "⑤ Quiz Me!", "⑥ Pro Habits"],
+    footer: "★ Made with hot prompts & cold storage ★",
+    basics: {
+      h2: "The Recipe for a Good Prompt",
+      sub: "~ four ingredients, mix well ~",
+      intro: "Vague prompts get vague answers. A strong prompt has four ingredients stacked together — like layers in a lasagne. Skip one and the whole thing falls apart.",
+      ingredients: [
+        ["🎬 Context", "Who you are, what's happening, what plant/line you're on."],
+        ["🎯 Goal", "What you actually want to walk away with."],
+        ["🚧 Constraints", "Audience, tone, length, format, deadline."],
+        ["📦 Output Format", "Email? Table? Bullets? Step-by-step plan?"]
+      ],
+      callout: '<strong>Memorize this pattern:</strong> "I\'m [role] facing [situation]. My goal is [outcome]. Constraints: [list]. Give me [specific format]."',
+      compareTitle: "🥶 See it in action",
+      bad: '"Write me an email about a delayed shipment."',
+      good: '"I\'m a production manager at a ready-meals plant. A temperature deviation on Line 3 means an 8,000-unit hold and a 2-day delay to a major retailer. Draft an email to their supply chain lead — accountable, not defensive, under 200 words, ending with one clear ask."',
+      badTag: "✗ Vague",
+      goodTag: "✓ Layered"
+    },
+    chunking: {
+      h2: "Chunk It, Don't Dump It",
+      sub: "~ have a conversation, not a monologue ~",
+      intro: "Long mega-prompts overwhelm both you and the AI. Break a complex task into small chunks and let the AI ask you questions in between. You stay in control the whole way.",
+      h3a: "🧱 The 4-layer pattern",
+      steps: [
+        "<strong>Set the scene</strong> — who you are, what's happening (1-2 sentences).",
+        "<strong>State the goal</strong> — what you want to walk away with.",
+        "<strong>Add constraints</strong> — audience, tone, format, length.",
+        "<strong>Refine the output</strong> — review, adjust, polish."
+      ],
+      h3b: "✨ Two magic phrases",
+      magic: '① <strong>"Before you answer, what do you need to know from me?"</strong> — forces the AI to ask clarifying questions instead of guessing.<br><br>② <strong>"Give me a rough draft first, then I\'ll refine"</strong> — stops over-polishing in the wrong direction.',
+      h3c: "🧀 Worked example: OEE data investigation",
+      example: [
+        '"I have last month\'s OEE data for our beverage filling line. I want to understand where we\'re losing time. What context do you need before I paste it?"',
+        "[Answer its questions about line speed, product mix, recent changes]",
+        '"Here\'s the data: [paste]. Just give me the top 3 loss drivers — no analysis yet."',
+        '"Now for each driver, give me one hypothesis for the root cause."',
+        '"Which of these can I test this week without stopping the line?"'
+      ],
+      h3d: "🚫 When NOT to chunk",
+      notChunk: "Skip chunking when the task is simple, you're in a rush, or you already know exactly what you want. \"Rewrite this sentence to sound friendlier\" doesn't need a 5-step conversation.",
+      tokenTip: "<strong>Token tip:</strong> When chunking, don't re-paste the same data or context in every message. The AI remembers everything from earlier in the conversation. Re-pasting wastes tokens and can actually confuse it."
+    },
+    templates: {
+      h2: "Your Prompt Pantry",
+      sub: "~ 8 templates to copy, paste, and reuse ~",
+      intro: "Save these anywhere you can grab them quickly. Fill in the brackets and go. Each one starts a conversation — your follow-ups will sharpen it.",
+      note: "💡 Templates are kept in English — AI tends to respond more accurately to English prompts. You can ask for the answer in Bahasa Malaysia at the end if needed.",
+      copy: "Copy",
+      copied: "✓ Copied!",
+      followups: '<strong>Five follow-ups that handle 80% of refinement:</strong> "Expand step 3" / "Make it shorter" / "What did I forget?" / "Now rewrite for [different audience]" / "Stress-test this."',
+      tokenTip: "<strong>Token tip:</strong> Templates work best when you fill the brackets with <em>just enough</em> detail. You don't need to paste a 3-page background document — a 2-sentence summary usually gets the same result for half the tokens."
+    },
+    fixing: {
+      h2: "The Fix-It Workshop",
+      sub: "~ when AI gives you mush, here's how to fix it ~",
+      intro: "When a response disappoints you, don't retry blindly. Diagnose <em>why</em> it missed and fix the specific issue.",
+      h3a: "🧰 The 6 most common failure modes",
+      cards: [
+        ["📚", "Too generic", "No context about who you are or where you work.", "Add one sentence: \"I'm a QA manager at a chilled ready-meals plant.\""],
+        ["🎯", "Misses the point", "Stated the task but not the goal behind it.", "Add \"My goal is to [outcome]\" — not \"write an email\" but \"write an email so the customer doesn't escalate.\""],
+        ["📜", "Too long", "No format or length constraint.", "Add \"Under 150 words\" or \"As a 5-row table\" or \"Just headings.\""],
+        ["😴", "Too obvious", "Open question got a safe answer.", "\"What's the non-obvious answer?\" or \"What would an experienced auditor add?\""],
+        ["🎭", "Wrong tone", "No tone or audience specified.", "\"Tone: firm but not confrontational. Audience: a supplier who's missed deadlines twice.\""],
+        ["🤥", "Confidently wrong", "AI filled a gap with a guess.", "\"If you're not sure about any fact, flag it instead of guessing.\" Always verify regulatory details against your actual standards."]
+      ],
+      causeLabel: "Cause",
+      fixLabel: "Fix",
+      h3b: "⏱️ The 30-second diagnostic",
+      diag: [
+        "<strong>Did I tell it who I am?</strong> → If no, add context.",
+        "<strong>Did I tell it what I actually want?</strong> → If no, add the goal.",
+        "<strong>Did I tell it what good looks like?</strong> → If no, add format/length/tone.",
+        "<strong>Did I let it ask questions first?</strong> → If no, restart with the Clarifier."
+      ],
+      h3c: "🔁 Quick recovery phrases",
+      recovery: '• "Too generic — make it specific to a [your context] setting."<br>• "Cut this in half and keep only what matters."<br>• "What did you assume that I didn\'t tell you? List your assumptions."<br>• "What\'s missing from this answer?"<br>• "Give me the version a skeptical [auditor / boss / customer] would find harder to argue with."<br>• "Show me the opposite view."',
+      golden: "<strong>Golden rule:</strong> If your second prompt is just a longer version of your first, you're doing it wrong. Each retry should <em>change something specific</em> — add context, add a constraint, narrow the goal, or push back on a weak section."
+    },
+    quiz: {
+      h2: "Quiz Me!",
+      sub: "~ 5 questions to test your prompt instincts ~",
+      qLabel: "Question",
+      of: "of",
+      next: "Next Question →",
+      seeScore: "See Score →",
+      tryAgain: "↻ Try Again",
+      correct: "✓ Correct! ",
+      wrong: "✗ Not quite. ",
+      results: [
+        { score: 5, msg: "Prompt Master Chef!", emoji: "👨‍🍳" },
+        { score: 3, msg: "Solid line cook!", emoji: "🍳" },
+        { score: 0, msg: "Apprentice — try again!", emoji: "🥄" }
+      ],
+      questions: [
+        {
+          q: "Your AI response is too generic and reads like a textbook. What's the most likely cause?",
+          options: ["You used the wrong AI model", "You didn't give it context about who you are or your industry", "You asked too many questions at once", "AI just isn't good enough yet"],
+          correct: 1,
+          explain: "Generic responses almost always come from missing context. One sentence about your role and setting changes everything: 'I'm a QA manager at a chilled ready-meals plant.'"
+        },
+        {
+          q: "Which of these is the BEST first chunk for a complex problem?",
+          options: ["A 500-word description of every detail you can think of", "'Just answer my question'", "'I'm a [role] facing [situation]. Before you answer, what do you need to know from me?'", "'Write me a perfect solution'"],
+          correct: 2,
+          explain: "Letting the AI ask YOU questions first surfaces things you forgot to mention and prevents it from guessing wrong. This is the magic phrase."
+        },
+        {
+          q: "Your AI gave you a 600-word answer when you wanted 3 bullets. What did your prompt miss?",
+          options: ["Context", "A goal", "Format/length constraint", "Politeness"],
+          correct: 2,
+          explain: "Without a format or length constraint, AI defaults to long. Always specify: 'Under 150 words' / 'As a table' / 'Just bullets.'"
+        },
+        {
+          q: "You're about to switch sanitation chemical suppliers to save money. Which template best fits?",
+          options: ["The Email Drafter", "The Meeting Untangler", "The Devil's Advocate", "The Prioritizer"],
+          correct: 2,
+          explain: "Big decisions deserve stress-testing. The Devil's Advocate forces the AI to challenge your thinking — especially valuable for food safety and compliance decisions where the cheap option might cost you later."
+        },
+        {
+          q: "Your second retry of a prompt isn't working any better. What should you check?",
+          options: ["Whether you changed something SPECIFIC, or just rephrased the same thing", "Whether you used enough adjectives", "Whether the AI is in a good mood", "Whether you said 'please'"],
+          correct: 0,
+          explain: "Random rephrasing rarely helps. Each retry should change something specific: add context, add a constraint, narrow the goal, or push back on a weak section."
+        }
+      ]
+    },
+    pro: {
+      h2: "Pro Habits",
+      sub: "~ the things that separate casual users from power users ~",
+      intro: "Everything so far teaches you how to write a prompt. This tab teaches you how to <em>work</em> with AI as a long-term tool — the habits that quietly compound over months.",
+      h3a: "👤 1. AI drafts, humans decide",
+      pa: "This is the single most important rule for anyone using AI in food manufacturing. AI is a thinking partner, not a decision-maker.",
+      yesNo: [
+        ["✓", "AI is great for", "Drafting, brainstorming, summarizing, organizing, stress-testing your thinking, finding what you forgot."],
+        ["✗", "AI must NOT decide", "Product release, batch holds, CCP deviations, disciplinary actions, supplier approvals, audit responses."]
+      ],
+      whyMatter: "<strong>Why this matters in food manufacturing:</strong> a wrong call can mean a recall, a sick consumer, a failed audit, an unfair dismissal, or a regulator at your door. AI doesn't carry that weight — you and your qualified team do. Use AI to <em>think faster</em>, not to <em>skip thinking</em>. Every output gets human review before it touches a controlled document, a customer, or a person on your team.",
+      theTest: '<strong>The test:</strong> If something goes wrong with this output, who explains it to the auditor / customer / HR? If the answer is "me," then I review every word before it leaves the chat window.',
+      h3b: "📎 2. How to feed AI documents and data properly",
+      pb: "Pasting raw stuff into AI is where most people waste time and tokens. A few habits help:",
+      feed: [
+        ["①", "Redact first", "Strip customer names, supplier names, employee names, product codes, and anything under NDA before pasting. Use [Customer A] / [Operator 1]."],
+        ["②", "Summarize big stuff", "Don't paste a 20-page SOP if you only need help with one section. Paste the section + 2 sentences of context."],
+        ["③", "Structure messy data", "Add headers. Label columns. \"Shift A / Shift B\" beats unlabeled numbers. AI reads tables better than walls of text."],
+        ["④", "Tell it what to ignore", "\"Focus on the downtime column, ignore the rest.\" Saves tokens and sharpens the answer."]
+      ],
+      confCheck: "<strong>Confidentiality check:</strong> Before pasting anything, ask yourself: would I be comfortable if this appeared in a screenshot tomorrow? Check your company's AI usage policy first — many food companies have rules about what can and can't go into public AI tools.",
+      h3c: "🔄 3. Iterate — first answers are rarely final",
+      pc: "The biggest mindset shift for new AI users: stop expecting the perfect answer on attempt #1. Even pros iterate 3-5 times on anything that matters. Each round adds something the AI couldn't have known on its own.",
+      rounds: [
+        "<strong>Round 1:</strong> Get the rough shape. Don't judge the polish.",
+        "<strong>Round 2:</strong> Fix what's wrong. \"Cut this in half.\" \"More specific.\" \"Wrong tone.\"",
+        "<strong>Round 3:</strong> Add what's missing. \"What did I forget?\" \"What would an auditor add?\"",
+        "<strong>Round 4:</strong> Stress-test. \"What's the weakest part of this?\" \"Argue against it.\"",
+        "<strong>Round 5:</strong> Polish. Now you tighten the language and finalize."
+      ],
+      mindset: '<strong>Mindset shift:</strong> A "bad" first answer is not a failure — it\'s a starting point. The AI is showing you what it assumed, which tells you what to clarify next. Frustration usually means you\'re trying to skip rounds.',
+      h3d: "💾 4. Build your personal prompt library",
+      pd: "The difference between someone who's used AI for a month and someone who's used it for a year is not skill — it's a <em>library</em>. Save what works, the second it works.",
+      lib: [
+        ["✎", "Where to save", "OneNote, Notion, a plain .txt file, sticky notes — anywhere you can find it again in 30 seconds."],
+        ["🏷️", "How to tag", "By situation, not by topic. \"Customer complaint reply\" / \"Audit walkthrough prep\" / \"Shift handover summary.\""],
+        ["📈", "What to capture", "The prompt that worked + 1 sentence on why. Not the whole AI response — just the prompt."],
+        ["🤝", "Share with team", "A shared library means the whole shift gets faster, not just you. Build it together."]
+      ],
+      libHabit: "<strong>The 10-second habit:</strong> Every time AI gives you something genuinely useful, copy the prompt — not the answer — into your library before closing the tab. Future-you will thank present-you.",
+      h3e: "💸 5. Don't burn tokens (work efficiently)",
+      pe: "Every word you send and every word the AI sends back costs tokens. On free/limited plans this matters even more. A few habits keep your usage lean:",
+      tokens: [
+        ["📏", "Be concise in prompts", "\"Summarize this in 5 bullets\" beats \"Could you possibly please give me a thorough yet concise summary...\""],
+        ["📋", "Don't re-paste context", "The AI remembers earlier in the conversation. Re-pasting the same data wastes tokens and sometimes confuses it."],
+        ["✂️", "Summarize before pasting", "Don't paste 20 pages when 3 paragraphs would do. Pre-trim wins both speed and tokens."],
+        ["🎯", "Cap the output", "\"Under 200 words\" / \"Just headings\" / \"5 bullets max.\" Stops the AI writing essays you'll never read."],
+        ["🔚", "Fresh chat for new topics", "Long conversations carry all old context forward. Switching topics? Open a fresh chat — cheaper and sharper."],
+        ["⏸️", "Stop when good enough", "Round 3 is usually the sweet spot. Round 7 is usually you fiddling. Know when to ship."]
+      ],
+      tokenMindset: "<strong>The token mindset:</strong> Treat each message like a text to a busy expert. They don't need pleasantries, they don't need history, they need the thing. Lean prompts get better answers AND save tokens.",
+      h3f: "🏁 Putting it all together",
+      pf: "If you remember nothing else from this guide:",
+      summary: [
+        "<strong>Context + Goal + Constraints + Format</strong> — the recipe.",
+        "<strong>Chunk it, don't dump it</strong> — let the AI ask questions.",
+        "<strong>Iterate</strong> — first answers are starting points.",
+        "<strong>You decide, AI drafts</strong> — humans own the outcome.",
+        "<strong>Save what works</strong> — build your library over time."
+      ]
+    }
+  },
+  bm: {
+    badge: "★ Panduan Praktikal untuk Pengeluaran Makanan ★",
+    title: 'Kemahiran <span class="accent">Prompt</span><br>untuk <span class="strike">Lantai Kilang</span>',
+    subtitle: "~ berhenti bergelut dengan AI, mulakan kerja bersama AI ~",
+    tabs: ["① Asas", "② Pecahan", "③ Templat", "④ Pembaikan", "⑤ Kuiz!", "⑥ Tabiat Pro"],
+    footer: "★ Dibina dengan prompt panas & stor sejuk ★",
+    basics: {
+      h2: "Resipi untuk Prompt yang Baik",
+      sub: "~ empat bahan, gaul rata ~",
+      intro: "Prompt yang kabur memberi jawapan yang kabur. Prompt yang kuat ada empat bahan yang disusun bersama — seperti lapisan lasagna. Tinggalkan satu, semuanya runtuh.",
+      ingredients: [
+        ["🎬 Konteks", "Siapa anda, apa yang berlaku, di kilang/lini mana anda berada."],
+        ["🎯 Matlamat", "Apa yang anda sebenarnya mahu dapatkan."],
+        ["🚧 Kekangan", "Audiens, nada, panjang, format, tarikh akhir."],
+        ["📦 Format Output", "E-mel? Jadual? Bullet? Pelan langkah demi langkah?"]
+      ],
+      callout: '<strong>Hafal corak ini:</strong> "Saya [peranan] menghadapi [situasi]. Matlamat saya adalah [hasil]. Kekangan: [senarai]. Beri saya [format spesifik]."',
+      compareTitle: "🥶 Lihat dalam tindakan",
+      bad: '"Tulis e-mel pasal penghantaran yang lewat."',
+      good: '"Saya pengurus pengeluaran di kilang makanan siap. Penyelewengan suhu pada Lini 3 menyebabkan tahan 8,000 unit dan kelewatan 2 hari kepada peruncit utama. Draf e-mel kepada ketua rantaian bekalan mereka — bertanggungjawab, tidak defensif, di bawah 200 patah perkataan, akhiri dengan satu permintaan jelas."',
+      badTag: "✗ Kabur",
+      goodTag: "✓ Berlapis"
+    },
+    chunking: {
+      h2: "Pecahkan, Jangan Tuang Sekaligus",
+      sub: "~ buat perbualan, bukan monolog ~",
+      intro: "Prompt panjang membebankan anda dan AI. Pecahkan tugas kompleks kepada bahagian kecil dan biar AI bertanya soalan di antaranya. Anda kekal mengawal sepanjang masa.",
+      h3a: "🧱 Corak 4-lapisan",
+      steps: [
+        "<strong>Tetapkan latar</strong> — siapa anda, apa yang berlaku (1-2 ayat).",
+        "<strong>Nyatakan matlamat</strong> — apa yang anda mahu dapatkan.",
+        "<strong>Tambah kekangan</strong> — audiens, nada, format, panjang.",
+        "<strong>Perhalusi output</strong> — semak, laras, gilap."
+      ],
+      h3b: "✨ Dua frasa ajaib",
+      magic: '① <strong>"Sebelum awak jawab, apa yang awak perlu tahu daripada saya?"</strong> — memaksa AI bertanya soalan penjelasan, bukan meneka.<br><br>② <strong>"Beri saya draf kasar dahulu, kemudian saya akan perhalusi"</strong> — menghalang penggilapan ke arah yang salah.',
+      h3c: "🧀 Contoh praktikal: siasatan data OEE",
+      example: [
+        '"Saya ada data OEE bulan lepas untuk lini pengisian minuman. Saya nak faham di mana kami hilang masa. Apa konteks yang awak perlukan sebelum saya tampal?"',
+        "[Jawab soalannya tentang kelajuan lini, campuran produk, perubahan terkini]",
+        '"Ini datanya: [tampal]. Beri saya 3 punca kerugian teratas sahaja — belum perlu analisis."',
+        '"Sekarang untuk setiap punca, beri satu hipotesis untuk punca utama."',
+        '"Yang mana boleh saya uji minggu ini tanpa berhentikan lini?"'
+      ],
+      h3d: "🚫 Bila TIDAK perlu memecahkan",
+      notChunk: "Langkau pemecahan apabila tugas mudah, anda terburu-buru, atau anda sudah tahu apa yang anda mahu. \"Tulis semula ayat ini supaya lebih mesra\" tidak perlukan perbualan 5-langkah.",
+      tokenTip: "<strong>Tip token:</strong> Semasa memecahkan, jangan tampal semula data atau konteks yang sama dalam setiap mesej. AI ingat semua perkara dari awal perbualan. Tampal semula membazir token dan kadang-kadang mengelirukan AI."
+    },
+    templates: {
+      h2: "Pantri Prompt Anda",
+      sub: "~ 8 templat untuk salin, tampal, dan guna semula ~",
+      intro: "Simpan ini di mana-mana yang mudah dicapai. Isi kurungan dan mula. Setiap satu memulakan perbualan — soalan susulan anda akan menajamkannya.",
+      note: "💡 Templat dikekalkan dalam Bahasa Inggeris — AI lebih tepat membalas prompt dalam Bahasa Inggeris. Anda boleh minta jawapan dalam Bahasa Malaysia di akhir jika perlu.",
+      copy: "Salin",
+      copied: "✓ Disalin!",
+      followups: '<strong>Lima soalan susulan yang menyelesaikan 80% pemurnian:</strong> "Expand step 3" / "Make it shorter" / "What did I forget?" / "Now rewrite for [different audience]" / "Stress-test this."',
+      tokenTip: "<strong>Tip token:</strong> Templat berfungsi terbaik bila anda isi kurungan dengan butiran <em>secukupnya sahaja</em>. Anda tidak perlu tampal dokumen latar belakang 3 muka surat — ringkasan 2 ayat biasanya memberi hasil yang sama dengan separuh token."
+    },
+    fixing: {
+      h2: "Bengkel Pembaikan",
+      sub: "~ bila AI beri jawapan tak berguna, ini cara baikinya ~",
+      intro: "Bila respons mengecewakan, jangan cuba semula secara membuta tuli. Diagnos <em>mengapa</em> ia tersasar dan baiki isu spesifik.",
+      h3a: "🧰 6 mod kegagalan paling biasa",
+      cards: [
+        ["📚", "Terlalu umum", "Tiada konteks tentang siapa anda atau di mana anda bekerja.", "Tambah satu ayat: \"Saya pengurus QA di kilang makanan siap sejuk.\""],
+        ["🎯", "Tersasar maksud", "Nyatakan tugas tetapi bukan matlamat di sebaliknya.", "Tambah \"Matlamat saya adalah [hasil]\" — bukan \"tulis e-mel\" tetapi \"tulis e-mel supaya pelanggan tidak naikkan isu.\""],
+        ["📜", "Terlalu panjang", "Tiada kekangan format atau panjang.", "Tambah \"Bawah 150 patah perkataan\" atau \"Sebagai jadual 5-baris\" atau \"Tajuk sahaja.\""],
+        ["😴", "Terlalu jelas", "Soalan terbuka dapat jawapan selamat.", "\"Apa jawapan yang tidak jelas?\" atau \"Apa yang juruaudit berpengalaman akan tambah?\""],
+        ["🎭", "Nada salah", "Tiada nada atau audiens dinyatakan.", "\"Nada: tegas tapi tidak konfrontasi. Audiens: pembekal yang dah dua kali lewat.\""],
+        ["🤥", "Yakin tapi salah", "AI mengisi jurang dengan tekaan.", "\"Jika tidak pasti tentang sebarang fakta, tandakan dan jangan teka.\" Sentiasa sahkan butiran kawal selia dengan piawaian sebenar anda."]
+      ],
+      causeLabel: "Punca",
+      fixLabel: "Pembaikan",
+      h3b: "⏱️ Diagnostik 30-saat",
+      diag: [
+        "<strong>Adakah saya beritahu siapa saya?</strong> → Jika tidak, tambah konteks.",
+        "<strong>Adakah saya beritahu apa yang saya mahu?</strong> → Jika tidak, tambah matlamat.",
+        "<strong>Adakah saya beritahu rupa hasil yang baik?</strong> → Jika tidak, tambah format/panjang/nada.",
+        "<strong>Adakah saya biar AI bertanya dahulu?</strong> → Jika tidak, mula semula dengan Penjelas."
+      ],
+      h3c: "🔁 Frasa pemulihan pantas",
+      recovery: '• "Terlalu umum — buat khusus untuk persekitaran [konteks anda]."<br>• "Pendekkan separuh dan kekalkan yang penting sahaja."<br>• "Apa andaian yang awak buat tanpa saya beritahu? Senaraikan andaian."<br>• "Apa yang hilang dari jawapan ini?"<br>• "Beri saya versi yang [juruaudit / bos / pelanggan] skeptikal sukar bantah."<br>• "Tunjukkan pandangan bertentangan."',
+      golden: "<strong>Peraturan emas:</strong> Jika prompt kedua anda hanya versi lebih panjang dari yang pertama, anda buat salah. Setiap percubaan semula patut <em>mengubah sesuatu yang spesifik</em> — tambah konteks, tambah kekangan, sempitkan matlamat, atau cabar bahagian yang lemah."
+    },
+    quiz: {
+      h2: "Kuiz!",
+      sub: "~ 5 soalan untuk uji naluri prompt anda ~",
+      qLabel: "Soalan",
+      of: "daripada",
+      next: "Soalan Seterusnya →",
+      seeScore: "Lihat Markah →",
+      tryAgain: "↻ Cuba Lagi",
+      correct: "✓ Betul! ",
+      wrong: "✗ Belum betul. ",
+      results: [
+        { score: 5, msg: "Cef Master Prompt!", emoji: "👨‍🍳" },
+        { score: 3, msg: "Tukang masak yang mantap!", emoji: "🍳" },
+        { score: 0, msg: "Perantis — cuba lagi!", emoji: "🥄" }
+      ],
+      questions: [
+        {
+          q: "Respons AI anda terlalu umum dan berbunyi seperti buku teks. Apa puncanya yang paling mungkin?",
+          options: ["Anda guna model AI yang salah", "Anda tidak beri konteks tentang siapa anda atau industri anda", "Anda tanya terlalu banyak soalan sekaligus", "AI memang belum cukup baik"],
+          correct: 1,
+          explain: "Respons umum hampir selalu datang dari kekurangan konteks. Satu ayat tentang peranan dan persekitaran anda mengubah segalanya: 'Saya pengurus QA di kilang makanan siap sejuk.'"
+        },
+        {
+          q: "Yang mana adalah pecahan PERTAMA terbaik untuk masalah kompleks?",
+          options: ["Penerangan 500 patah perkataan setiap butiran yang anda boleh fikir", "'Jawab soalan saya sahaja'", "'Saya [peranan] menghadapi [situasi]. Sebelum awak jawab, apa yang awak perlu tahu daripada saya?'", "'Tulis penyelesaian sempurna untuk saya'"],
+          correct: 2,
+          explain: "Membiarkan AI bertanya ANDA dahulu mendedahkan perkara yang anda terlupa nyatakan dan menghalang AI dari meneka salah. Ini frasa ajaib."
+        },
+        {
+          q: "AI anda beri jawapan 600 patah perkataan bila anda mahukan 3 bullet. Apa yang prompt anda terlepas?",
+          options: ["Konteks", "Matlamat", "Kekangan format/panjang", "Kesopanan"],
+          correct: 2,
+          explain: "Tanpa kekangan format atau panjang, AI akan jadi panjang. Sentiasa nyatakan: 'Bawah 150 patah perkataan' / 'Sebagai jadual' / 'Bullet sahaja.'"
+        },
+        {
+          q: "Anda akan tukar pembekal kimia sanitasi untuk jimat kos. Templat mana yang paling sesuai?",
+          options: ["Pendraf E-mel", "Pengurai Mesyuarat", "Peguam Syaitan", "Pengutamaan"],
+          correct: 2,
+          explain: "Keputusan besar perlu diuji tekanan. Peguam Syaitan memaksa AI mencabar pemikiran anda — terutamanya berharga untuk keputusan keselamatan makanan dan pematuhan di mana pilihan murah mungkin merugikan kemudian."
+        },
+        {
+          q: "Percubaan kedua prompt anda masih tidak berfungsi. Apa yang patut anda semak?",
+          options: ["Sama ada anda mengubah sesuatu yang SPESIFIK, atau hanya menyusun semula perkara yang sama", "Sama ada anda guna cukup kata sifat", "Sama ada AI dalam mood baik", "Sama ada anda kata 'tolong'"],
+          correct: 0,
+          explain: "Penyusunan semula rawak jarang membantu. Setiap percubaan semula patut mengubah sesuatu yang spesifik: tambah konteks, tambah kekangan, sempitkan matlamat, atau cabar bahagian yang lemah."
+        }
+      ]
+    },
+    pro: {
+      h2: "Tabiat Pro",
+      sub: "~ perkara yang membezakan pengguna kasual dengan pengguna pakar ~",
+      intro: "Setakat ini semuanya mengajar anda menulis prompt. Tab ini mengajar anda <em>bekerja</em> dengan AI sebagai alat jangka panjang — tabiat yang berkembang secara senyap selama berbulan-bulan.",
+      h3a: "👤 1. AI mendraf, manusia membuat keputusan",
+      pa: "Inilah peraturan paling penting untuk sesiapa yang guna AI dalam pengeluaran makanan. AI adalah rakan berfikir, bukan pembuat keputusan.",
+      yesNo: [
+        ["✓", "AI bagus untuk", "Mendraf, sumbang saran, meringkaskan, menyusun, menguji pemikiran anda, mencari apa yang terlupa."],
+        ["✗", "AI TIDAK BOLEH putuskan", "Pelepasan produk, tahanan batch, penyelewengan CCP, tindakan disiplin, kelulusan pembekal, jawapan audit."]
+      ],
+      whyMatter: "<strong>Mengapa ini penting dalam pengeluaran makanan:</strong> keputusan salah boleh bermaksud panggilan balik (recall), pengguna sakit, audit gagal, pemecatan tidak adil, atau pengawal selia di pintu anda. AI tidak menanggung beban itu — anda dan pasukan berkelayakan anda yang menanggungnya. Guna AI untuk <em>berfikir lebih cepat</em>, bukan untuk <em>melangkau pemikiran</em>. Setiap output disemak manusia sebelum menyentuh dokumen terkawal, pelanggan, atau ahli pasukan anda.",
+      theTest: '<strong>Ujiannya:</strong> Jika sesuatu tidak kena dengan output ini, siapa yang menerangkan kepada juruaudit / pelanggan / HR? Jika jawapannya "saya," maka saya semak setiap perkataan sebelum ia keluar dari tetingkap chat.',
+      h3b: "📎 2. Cara beri AI dokumen dan data dengan betul",
+      pb: "Menampal bahan mentah ke AI adalah di mana kebanyakan orang membazir masa dan token. Beberapa tabiat membantu:",
+      feed: [
+        ["①", "Tutup maklumat sensitif", "Buang nama pelanggan, nama pembekal, nama pekerja, kod produk, dan apa-apa di bawah NDA sebelum tampal. Guna [Pelanggan A] / [Operator 1]."],
+        ["②", "Ringkaskan benda besar", "Jangan tampal SOP 20 muka surat jika hanya perlukan bantuan untuk satu seksyen. Tampal seksyen + 2 ayat konteks."],
+        ["③", "Susun data berselerak", "Tambah tajuk. Labelkan lajur. \"Syif A / Syif B\" lebih baik daripada nombor tanpa label. AI baca jadual lebih baik daripada dinding teks."],
+        ["④", "Beritahu apa yang perlu diabaikan", "\"Fokus pada lajur downtime, abaikan yang lain.\" Menjimatkan token dan menajamkan jawapan."]
+      ],
+      confCheck: "<strong>Semakan kerahsiaan:</strong> Sebelum tampal apa-apa, tanya diri: adakah saya selesa jika ini muncul dalam tangkapan skrin esok? Semak polisi penggunaan AI syarikat anda dahulu — banyak syarikat makanan ada peraturan tentang apa yang boleh dan tidak boleh masuk ke alat AI awam.",
+      h3c: "🔄 3. Iterate — jawapan pertama jarang muktamad",
+      pc: "Perubahan pemikiran terbesar untuk pengguna AI baru: berhenti mengharap jawapan sempurna pada percubaan #1. Pakar pun iterate 3-5 kali untuk apa-apa yang penting. Setiap pusingan menambah sesuatu yang AI tidak mungkin tahu sendiri.",
+      rounds: [
+        "<strong>Pusingan 1:</strong> Dapatkan bentuk kasar. Jangan nilai kemasan.",
+        "<strong>Pusingan 2:</strong> Baiki yang salah. \"Pendekkan separuh.\" \"Lebih spesifik.\" \"Nada salah.\"",
+        "<strong>Pusingan 3:</strong> Tambah yang hilang. \"Apa yang saya terlupa?\" \"Apa yang juruaudit akan tambah?\"",
+        "<strong>Pusingan 4:</strong> Uji tekanan. \"Apa bahagian paling lemah?\" \"Bantah hujah ini.\"",
+        "<strong>Pusingan 5:</strong> Gilap. Sekarang anda ketatkan bahasa dan muktamadkan."
+      ],
+      mindset: '<strong>Perubahan pemikiran:</strong> Jawapan pertama yang "buruk" bukan kegagalan — itu titik permulaan. AI sedang menunjukkan apa yang ia andaikan, yang memberitahu anda apa yang perlu diperjelaskan. Kekecewaan biasanya bermaksud anda cuba langkau pusingan.',
+      h3d: "💾 4. Bina perpustakaan prompt peribadi anda",
+      pd: "Perbezaan antara orang yang guna AI selama sebulan dan orang yang guna selama setahun bukan kemahiran — ia adalah <em>perpustakaan</em>. Simpan apa yang berfungsi, sebaik sahaja ia berfungsi.",
+      lib: [
+        ["✎", "Di mana untuk simpan", "OneNote, Notion, fail .txt biasa, sticky notes — di mana sahaja yang anda boleh jumpa semula dalam 30 saat."],
+        ["🏷️", "Cara label", "Mengikut situasi, bukan topik. \"Balasan aduan pelanggan\" / \"Persediaan jelajah audit\" / \"Ringkasan serah-terima syif.\""],
+        ["📈", "Apa untuk simpan", "Prompt yang berfungsi + 1 ayat kenapa. Bukan keseluruhan respons AI — prompt sahaja."],
+        ["🤝", "Kongsi dengan pasukan", "Perpustakaan dikongsi bermakna keseluruhan syif jadi lebih cepat, bukan anda sahaja. Bina bersama."]
+      ],
+      libHabit: "<strong>Tabiat 10-saat:</strong> Setiap kali AI beri sesuatu yang benar-benar berguna, salin prompt — bukan jawapan — ke perpustakaan anda sebelum tutup tab. Diri-anda-yang-akan-datang akan berterima kasih.",
+      h3e: "💸 5. Jangan bakar token (kerja dengan cekap)",
+      pe: "Setiap perkataan yang anda hantar dan setiap perkataan yang AI hantar balik kos token. Pada pelan percuma/terhad ini lebih penting. Beberapa tabiat mengekalkan penggunaan anda berhemat:",
+      tokens: [
+        ["📏", "Ringkas dalam prompt", "\"Ringkaskan ini dalam 5 bullet\" lebih baik daripada \"Bolehkah anda tolong beri saya ringkasan yang menyeluruh tetapi padat...\""],
+        ["📋", "Jangan tampal semula konteks", "AI ingat dari awal perbualan. Tampal semula data yang sama membazir token dan kadang-kadang mengelirukan."],
+        ["✂️", "Ringkaskan sebelum tampal", "Jangan tampal 20 muka surat bila 3 perenggan sudah cukup. Pra-pendekkan menang dari segi kelajuan dan token."],
+        ["🎯", "Hadkan output", "\"Bawah 200 patah perkataan\" / \"Tajuk sahaja\" / \"5 bullet maksimum.\" Menghalang AI menulis esei yang anda takkan baca."],
+        ["🔚", "Chat baru untuk topik baru", "Perbualan panjang membawa semua konteks lama ke hadapan. Tukar topik? Buka chat baru — lebih murah dan lebih tajam."],
+        ["⏸️", "Berhenti bila cukup baik", "Pusingan 3 biasanya titik manis. Pusingan 7 biasanya anda main-main. Tahu bila nak hantar."]
+      ],
+      tokenMindset: "<strong>Pemikiran token:</strong> Layan setiap mesej seperti teks kepada pakar yang sibuk. Mereka tidak perlukan beramah-mesra, tidak perlukan sejarah, mereka perlukan benda itu. Prompt berhemat dapat jawapan lebih baik DAN jimat token.",
+      h3f: "🏁 Menyatukan semuanya",
+      pf: "Jika anda tidak ingat apa-apa lagi dari panduan ini:",
+      summary: [
+        "<strong>Konteks + Matlamat + Kekangan + Format</strong> — resipinya.",
+        "<strong>Pecahkan, jangan tuang sekaligus</strong> — biar AI bertanya soalan.",
+        "<strong>Iterate</strong> — jawapan pertama adalah titik permulaan.",
+        "<strong>Anda putuskan, AI mendraf</strong> — manusia milik hasilnya.",
+        "<strong>Simpan apa yang berfungsi</strong> — bina perpustakaan anda dari masa ke masa."
+      ]
+    }
+  }
+};
+
+const TEMPLATES = [
+  ["🔍 1. The Clarifier", "I need help with [task]. Before you answer, what do you need to know from me?"],
+  ["✉️ 2. The Email Drafter", "I need to write an email to [audience] about [situation]. Goal: [what you want them to do/feel]. Tone: [professional / firm / warm]. Under [X] words. Ask me anything unclear before drafting."],
+  ["📝 3. The Meeting Untangler", "Here are my notes from [meeting type]: [paste]. Pull out: decisions, action items with owners, open questions, and any food safety or compliance risks. Format as a table."],
+  ["🎯 4. The Prioritizer", "I have [X] open tasks this week: [list]. Sort urgent/important. Flag food safety and regulatory items as automatic top priority. Tell me what I can delegate."],
+  ["🤝 5. The Feedback Coach", "I need to give [person/role] feedback about [behavior]. Context: [any relevant background]. Use the SBI model. Suggest 3 open-ended questions to understand root causes."],
+  ["📊 6. The Data Investigator", "I have [data type] from [time period]. Goal: find [what you're looking for]. Before I paste the data, what context do you need?"],
+  ["😈 7. The Devil's Advocate", "I'm about to decide [decision]. Play devil's advocate. Give me the 5 strongest reasons this could be a mistake and what I should validate before committing. Be blunt."],
+  ["🏗️ 8. The Process Builder", "We need a process for [activity]. Currently we have [nothing / this messy version]. Audience: [who will use it]. Build it in stages — start with high-level steps, then I'll ask you to expand."]
+];
+
+let currentLang = 'en';
+let currentTab = 'basics';
+let currentQ = 0;
+let score = 0;
+const tabIds = ['basics', 'chunking', 'templates', 'fixing', 'quiz', 'pro'];
+
+function render() {
+  const t = I18N[currentLang];
+  document.getElementById('badge').innerText = t.badge;
+  document.getElementById('title').innerHTML = t.title;
+  document.getElementById('subtitle').innerText = t.subtitle;
+  document.getElementById('footer').innerText = t.footer;
+
+  const tabsEl = document.getElementById('tabs');
+  tabsEl.innerHTML = t.tabs.map((label, i) =>
+    `<button class="tab-btn ${tabIds[i] === currentTab ? 'active' : ''}" data-tab="${tabIds[i]}">${label}</button>`
+  ).join('');
+  tabsEl.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentTab = btn.dataset.tab;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  const panelsEl = document.getElementById('panels');
+  panelsEl.innerHTML = renderBasics(t) + renderChunking(t) + renderTemplates(t) + renderFixing(t) + renderQuiz(t) + renderPro(t);
+
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  const activePanel = document.getElementById(currentTab);
+  if (activePanel) activePanel.classList.add('active');
+
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const text = btn.closest('.template').querySelector('.template-text').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = t.templates.copied;
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = t.templates.copy;
+          btn.classList.remove('copied');
+        }, 1500);
+      });
+    });
+  });
+
+  if (currentTab === 'quiz') renderQuestion();
+}
+
+function renderBasics(t) {
+  const b = t.basics;
+  return `<section class="panel" id="basics">
+    <h2>${b.h2}</h2>
+    <p class="panel-subtitle">${b.sub}</p>
+    <p>${b.intro}</p>
+    <div class="recipe-grid">
+      ${b.ingredients.map((ing, i) => `
+        <div class="ingredient">
+          <span class="num">${i + 1}</span>
+          <h4>${ing[0]}</h4>
+          <p>${ing[1]}</p>
+        </div>`).join('')}
+    </div>
+    <div class="callout"><p>${b.callout}</p></div>
+    <h3>${b.compareTitle}</h3>
+    <div class="compare">
+      <div class="compare-card bad"><span class="tag">${b.badTag}</span><p>${b.bad}</p></div>
+      <div class="compare-card good"><span class="tag">${b.goodTag}</span><p>${b.good}</p></div>
+    </div>
+  </section>`;
+}
+
+function renderChunking(t) {
+  const c = t.chunking;
+  return `<section class="panel" id="chunking">
+    <h2>${c.h2}</h2>
+    <p class="panel-subtitle">${c.sub}</p>
+    <p>${c.intro}</p>
+    <h3>${c.h3a}</h3>
+    <ol class="chunk-list">${c.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+    <h3>${c.h3b}</h3>
+    <div class="callout"><p>${c.magic}</p></div>
+    <h3>${c.h3c}</h3>
+    <ol class="chunk-list">${c.example.map(s => `<li>${s}</li>`).join('')}</ol>
+    <h3>${c.h3d}</h3>
+    <p>${c.notChunk}</p>
+    <div class="callout token"><p>${c.tokenTip}</p></div>
+  </section>`;
+}
+
+function renderTemplates(t) {
+  const tp = t.templates;
+  return `<section class="panel" id="templates">
+    <h2>${tp.h2}</h2>
+    <p class="panel-subtitle">${tp.sub}</p>
+    <p>${tp.intro}</p>
+    <p class="template-note">${tp.note}</p>
+    ${TEMPLATES.map(([title, text]) => `
+      <div class="template">
+        <div class="template-header">
+          <h4>${title}</h4>
+          <button class="copy-btn">${tp.copy}</button>
+        </div>
+        <div class="template-text">${text}</div>
+      </div>`).join('')}
+    <div class="callout"><p>${tp.followups}</p></div>
+    <div class="callout token"><p>${tp.tokenTip}</p></div>
+  </section>`;
+}
+
+function renderFixing(t) {
+  const f = t.fixing;
+  return `<section class="panel" id="fixing">
+    <h2>${f.h2}</h2>
+    <p class="panel-subtitle">${f.sub}</p>
+    <p>${f.intro}</p>
+    <h3>${f.h3a}</h3>
+    <div class="fix-grid">
+      ${f.cards.map(c => `
+        <div class="fix-card">
+          <span class="emoji">${c[0]}</span>
+          <h4>${c[1]}</h4>
+          <p class="label">${f.causeLabel}</p>
+          <p>${c[2]}</p>
+          <p class="label">${f.fixLabel}</p>
+          <p>${c[3]}</p>
+        </div>`).join('')}
+    </div>
+    <h3>${f.h3b}</h3>
+    <ol class="chunk-list">${f.diag.map(d => `<li>${d}</li>`).join('')}</ol>
+    <h3>${f.h3c}</h3>
+    <div class="template"><div class="template-text">${f.recovery}</div></div>
+    <div class="callout"><p>${f.golden}</p></div>
+  </section>`;
+}
+
+function renderQuiz(t) {
+  return `<section class="panel" id="quiz">
+    <h2>${t.quiz.h2}</h2>
+    <p class="panel-subtitle">${t.quiz.sub}</p>
+    <div id="quiz-container" class="quiz"></div>
+  </section>`;
+}
+
+function renderPro(t) {
+  const p = t.pro;
+  return `<section class="panel" id="pro">
+    <h2>${p.h2}</h2>
+    <p class="panel-subtitle">${p.sub}</p>
+    <p>${p.intro}</p>
+    <h3>${p.h3a}</h3>
+    <p>${p.pa}</p>
+    <div class="recipe-grid">
+      ${p.yesNo.map(item => `
+        <div class="ingredient">
+          <span class="num">${item[0]}</span>
+          <h4>${item[1]}</h4>
+          <p>${item[2]}</p>
+        </div>`).join('')}
+    </div>
+    <p>${p.whyMatter}</p>
+    <div class="callout"><p>${p.theTest}</p></div>
+    <h3>${p.h3b}</h3>
+    <p>${p.pb}</p>
+    <div class="recipe-grid">
+      ${p.feed.map(item => `
+        <div class="ingredient">
+          <span class="num">${item[0]}</span>
+          <h4>${item[1]}</h4>
+          <p>${item[2]}</p>
+        </div>`).join('')}
+    </div>
+    <div class="callout warning"><p>${p.confCheck}</p></div>
+    <h3>${p.h3c}</h3>
+    <p>${p.pc}</p>
+    <ol class="chunk-list">${p.rounds.map(r => `<li>${r}</li>`).join('')}</ol>
+    <div class="callout"><p>${p.mindset}</p></div>
+    <h3>${p.h3d}</h3>
+    <p>${p.pd}</p>
+    <div class="recipe-grid">
+      ${p.lib.map(item => `
+        <div class="ingredient">
+          <span class="num">${item[0]}</span>
+          <h4>${item[1]}</h4>
+          <p>${item[2]}</p>
+        </div>`).join('')}
+    </div>
+    <div class="callout"><p>${p.libHabit}</p></div>
+    <h3>${p.h3e}</h3>
+    <p>${p.pe}</p>
+    <div class="fix-grid">
+      ${p.tokens.map(item => `
+        <div class="fix-card">
+          <span class="emoji">${item[0]}</span>
+          <h4>${item[1]}</h4>
+          <p>${item[2]}</p>
+        </div>`).join('')}
+    </div>
+    <div class="callout token"><p>${p.tokenMindset}</p></div>
+    <h3>${p.h3f}</h3>
+    <p>${p.pf}</p>
+    <ol class="chunk-list">${p.summary.map(s => `<li>${s}</li>`).join('')}</ol>
+  </section>`;
+}
+
+function renderQuestion() {
+  const q = I18N[currentLang].quiz;
+  const container = document.getElementById('quiz-container');
+  if (!container) return;
+
+  if (currentQ >= q.questions.length) {
+    let result = q.results[q.results.length - 1];
+    for (const r of q.results) {
+      if (score >= r.score) { result = r; break; }
+    }
+    container.innerHTML = `<div class="quiz-result">
+      <div style="font-size:4rem">${result.emoji}</div>
+      <div class="score">${score}/${q.questions.length}</div>
+      <div class="score-label">${result.msg}</div>
+      <button class="next-btn" onclick="restartQuiz()">${q.tryAgain}</button>
+    </div>`;
+    return;
+  }
+
+  const question = q.questions[currentQ];
+  const isLast = currentQ === q.questions.length - 1;
+  container.innerHTML = `
+    <div class="quiz-progress">${q.qLabel} ${currentQ + 1} ${q.of} ${q.questions.length}</div>
+    <div class="quiz-question" style="margin-top:12px">${question.q}</div>
+    <div class="quiz-options">
+      ${question.options.map((opt, i) => `<button class="quiz-option" data-i="${i}">${opt}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="feedback"></div>
+    <div class="quiz-controls">
+      <div></div>
+      <button class="next-btn" id="next-btn" style="display:none">${isLast ? q.seeScore : q.next}</button>
+    </div>`;
+
+  container.querySelectorAll('.quiz-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const picked = parseInt(btn.dataset.i);
+      const correct = question.correct;
+      container.querySelectorAll('.quiz-option').forEach((b, i) => {
+        b.disabled = true;
+        if (i === correct) b.classList.add('correct');
+        else if (i === picked) b.classList.add('wrong');
+      });
+      if (picked === correct) score++;
+      const fb = document.getElementById('feedback');
+      fb.textContent = (picked === correct ? q.correct : q.wrong) + question.explain;
+      fb.classList.add('show');
+      document.getElementById('next-btn').style.display = 'inline-block';
+    });
+  });
+
+  document.getElementById('next-btn').addEventListener('click', () => {
+    currentQ++;
+    renderQuestion();
+  });
+}
+
+window.restartQuiz = function() {
+  currentQ = 0;
+  score = 0;
+  renderQuestion();
+};
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentLang = btn.dataset.lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.documentElement.lang = currentLang === 'bm' ? 'ms' : 'en';
+    currentQ = 0;
+    score = 0;
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
